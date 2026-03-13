@@ -182,6 +182,16 @@ export const appRoutes: Route[] = [
             pathMatch: 'full',
           },
         ],
+      },  
+
+      // Couriers
+      {
+        path: 'couriers',
+        loadComponent: () =>
+          import('./pages/couriers/courier-view/courier-view.component').then(
+            (m) => m.CourierViewComponent
+          ),
+        canActivate: [withPermissions('courier:read')],
       },
 
       // Reviews

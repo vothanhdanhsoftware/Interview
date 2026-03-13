@@ -21,7 +21,9 @@ import { TranslatePipe } from '@vhandelivery/shared-ui';
 export class OtpModalComponent implements AfterViewInit {
   @Input() isOpen = false;
   @Input() phoneNumber = '';
-  @Output() close = new EventEmitter<void>();
+  @Input() phone = '';
+  
+  @Output() closed = new EventEmitter<void>();
   @Output() verify = new EventEmitter<string>();
   @Output() resend = new EventEmitter<void>();
 
@@ -42,7 +44,7 @@ export class OtpModalComponent implements AfterViewInit {
   }
 
   onClose() {
-    this.close.emit();
+    this.closed.emit();
     this.otpCode = '';
     this.isVerifying = false;
   }

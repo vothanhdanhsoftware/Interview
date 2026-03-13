@@ -207,6 +207,71 @@ async function main() {
       },
     },
 
+    // Courier
+    {
+      resource: 'courier',
+      action: 'create',
+      description: {
+        en: 'Register courier',
+        vi: 'Đăng ký tài xế giao hàng',
+        ko: '배송계좌 등록',
+      },
+    },
+    {
+      resource: 'courier',
+      action: 'update',
+      description: {
+        en: 'Update courier info',
+        vi: 'Cập nhật thông tin tài xế',
+        ko: '드라이버 정보 업데이트',
+      },
+    },
+    {
+      resource: 'courier',
+      action: 'delete',
+      description: {
+        en: 'Delete courier',
+        vi: 'Xóa tài xế',
+        ko: '드라이버 삭제',
+      },
+    },
+    {
+      resource: 'courier',
+      action: 'read',
+      description: {
+        en: 'View courier details',
+        vi: 'Xem thông tin tài xế',
+        ko: '드라이버 정보 보기',
+      },
+    },
+    {
+      resource: 'courier',
+      action: 'update_status',
+      description: {
+        en: 'Update courier status',
+        vi: 'Cập nhật trạng thái tài xế',
+        ko: '드라이버 상태 업데이트',
+      },
+    },
+    {
+      resource: 'courier',
+      action: 'approve',
+      description: {
+        en: 'Approve courier registration',
+        vi: 'Duyệt đăng ký tài xế',
+        ko: '드라이버 등록 승인',
+      },
+    },
+    {
+      resource: 'courier',
+      action: 'reject',
+      description: {
+        en: 'Reject courier registration',
+        vi: 'Từ chối đăng ký tài xế',
+        ko: '드라이버 등록 거절',
+      },
+    },
+
     // System
     {
       resource: 'system',

@@ -1,0 +1,12 @@
+export type COURIER_OPERATIONAL_STATUS =
+  | 'ACTIVE'
+  | 'INACTIVE'
+  | 'SUSPENDED'
+  | 'LOCKED';
+
+export type COURIER_VEHICLE_TYPE =
+  | 'BIKE'
+  | 'MOTORBIKE'
+  | 'CAR';
+
+export type COURIER_APPROVAL_STATUS = 'PENDING' | 'APPROVED' | 'REJECTED';

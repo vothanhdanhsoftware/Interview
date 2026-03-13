@@ -422,5 +422,31 @@
       "invalidImageType": "Vui lòng chọn file hình ảnh hợp lệ.",
       "imageTooLarge": "Hình ảnh quá lớn. Vui lòng chọn file nhỏ hơn 5MB."
     }
+  },
+  "courierSignup": {
+    "formTitle": "Đăng ký tài xế giao hàng",
+    "benefitsTitle": "Quyền lợi dành cho tài xế",
+    "benefit1Title": "Thu nhập hấp dẫn",
+    "benefit1Desc": "Cơ hội kiếm thêm thu nhập với mức lương cạnh tranh.",
+    "benefit2Title": "Linh hoạt thời gian",
+    "benefit2Desc": "Tự do chọn ca làm việc phù hợp với lịch trình của bạn.",
+    "benefit3Title": "Hỗ trợ tận tâm",
+    "benefit3Desc": "Đội ngũ hỗ trợ luôn sẵn sàng giúp đỡ bạn 24/7.",
+    "form": {
+      "vehicleType": "Loại phương tiện vận chuyển",
+      "vehicleTypeError": "Vui lòng chọn loại phương tiện vận chuyển.",
+      "name": "Tên tài xế",
+      "nameError": "Vui lòng nhập tên tài xế.",
+      "phone": "Số điện thoại",
+      "phoneError": "Vui lòng nhập số điện thoại hợp lệ.",
+      "email": "Thư điện tử",
+      "emailError": "Vui lòng nhập email hợp lệ.",
+      "address": "Địa chỉ",
+      "addressError": "Vui lòng nhập địa chỉ.",
+      "citizenIdNumber": "Số CMND/CCCD",
+      "citizenIdNumberError": "Vui lòng nhập số CMND/CCCD.",
+      "driverLicenseNumber": "Số giấy phép lái xe",
+      "driverLicenseNumberError": "Vui lòng nhập số giấy phép lái xe."
+    }
   }
 }

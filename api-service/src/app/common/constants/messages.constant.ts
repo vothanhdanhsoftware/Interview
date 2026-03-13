@@ -61,6 +61,16 @@ export const CATEGORY_MESSAGES = {
   NOT_FOUND: 'Category not found',
 };
 
+export const COURIER_MESSAGES = {
+  NOT_FOUND: 'Courier not found',
+  NOT_IN_PENDING_STATUS: 'Courier is not in pending status',
+  REJECTION_REASON_REQUIRED: 'Rejection reason is required',
+  EMAIL_EXISTS: 'Email already exists',
+  PHONE_EXISTS: 'Phone number already exists',
+  CITIZEN_ID_EXISTS: 'Citizen ID number already exists',
+  DRIVER_LICENSE_EXISTS: 'Driver license number already exists',
+};
+
 export const BRAND_MESSAGES = {
   AGENCY_REQUIRED: 'You must own an Agency to create a Brand',
   NOT_FOUND: 'Brand not found',

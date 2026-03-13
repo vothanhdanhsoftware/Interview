@@ -31,7 +31,7 @@ export const ADMIN_NAV_CONFIG: readonly NavItem[] = [
       },
       {
         labelKey: 'admin.nav.couriers',
-        link: '/users/couriers',
+        link: '/couriers',
         // permission: { resource: 'courier', action: 'read' },
       },
       {
@@ -120,6 +120,12 @@ export const ADMIN_NAV_CONFIG: readonly NavItem[] = [
         permission: { resource: 'system', action: 'view_reports' },
       },
     ],
+  },
+  {
+    labelKey: 'admin.nav.couriers',
+    link: '/couriers',
+    icon: 'truck',
+    permission: { resource: 'courier', action: 'read' }
   },
   {
     labelKey: 'admin.nav.reviews',

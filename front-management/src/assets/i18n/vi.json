@@ -116,7 +116,9 @@
       "notifications": "Thông báo",
       "settings": "Cài đặt",
       "systemSettings": "Cài đặt hệ thống",
-      "auditLogs": "Nhật ký hệ thống"
+      "auditLogs": "Nhật ký hệ thống",
+      "courierRegister": "Đăng ký tài xế",
+      "manageCouriers": "Quản lý tài xế"
     },
     "header": {
       "searchPlaceholder": "Tìm kiếm...",

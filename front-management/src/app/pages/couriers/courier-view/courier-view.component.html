@@ -1,0 +1,187 @@
+<div class="courier-management">
+  <div class="toolbar">
+    <div class="filter-group">
+      <button
+        class="filter-btn"
+        [class.active]="approvalStatusFilter === ''"
+        (click)="setFilterStatus('')"
+      >
+        Tất cả
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="approvalStatusFilter === CourierApprovalStatus.PENDING"
+        (click)="setFilterStatus(CourierApprovalStatus.PENDING)"
+      >
+        Đang chờ duyệt
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="approvalStatusFilter === CourierApprovalStatus.APPROVED"
+        (click)="setFilterStatus(CourierApprovalStatus.APPROVED)"
+      >
+        Đã duyệt
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="approvalStatusFilter === CourierApprovalStatus.REJECTED"
+        (click)="setFilterStatus(CourierApprovalStatus.REJECTED)"
+      >
+        Bị từ chối
+      </button>
+    </div>
+
+    <div class="date-filter-group" style="display: flex; gap: 8px; align-items: center;">
+      <label for="startDate" style="font-size: 14px; color: #333;">Từ ngày:</label>
+      <input type="date" id="startDate" class="date-input" [(ngModel)]="startDate" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px;" />
+      
+      <label for="endDate" style="font-size: 14px; color: #333;">Đến ngày:</label>
+      <input type="date" id="endDate" class="date-input" [(ngModel)]="endDate" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px;" />
+
+      <button class="filter-btn" style="background-color: #3498db; color: white;" (click)="applyDateFilter()">Lọc</button>
+      <button class="filter-btn" style="background-color: #95a5a6; color: white;" (click)="clearDateFilter()" *ngIf="startDate || endDate">Xóa Lọc</button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="courier-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Họ tên</th>
+          <th>Số điện thoại</th>
+          <th>Email</th>
+          <th>Loại phương tiện</th>
+          <th>Số CCCD</th>
+          <th>Giấy phép lái xe</th>
+          <th>Trạng thái</th>
+          <th>Ngày đăng ký</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of couriers">
+          <td>{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.phone }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.vehicleType }}</td>
+          <td>{{ item.citizenIdNumber }}</td>
+          <td>{{ item.driverLicenseNumber }}</td>
+          <td>
+            <span
+              [ngClass]="{
+                pending: item.approvalStatus === 'PENDING',
+                approved: item.approvalStatus === 'APPROVED',
+                rejected: item.approvalStatus === 'REJECTED'
+              }"
+            >
+              {{ item.approvalStatus }}
+            </span>
+          </td>
+          <td>{{ item.createdAt | date }}</td>
+
+          <td>
+            <button class="action-btn view" (click)="openDetail(item)">
+              Xem
+            </button>
+
+            <button class="action-btn delete" (click)="deleteCourier(item.id)">
+              Xóa
+            </button>
+
+            <button
+              class="action-btn approve"
+              *ngIf="item.approvalStatus === CourierApprovalStatus.PENDING"
+              (click)="approveCourier(item.id)"
+            >
+              Duyệt
+            </button>
+
+            <button
+              class="action-btn reject"
+              *ngIf="item.approvalStatus === CourierApprovalStatus.PENDING"
+              (click)="openRejectModal(item)"
+            >
+              Từ chối
+            </button>
+          </td>
+        </tr>
+        <!-- ... -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="page-btn" [disabled]="page === 1" (click)="changePage(page - 1)">&laquo;</button>
+    <button 
+      class="page-btn" 
+      *ngFor="let p of pages"
+      [class.active]="p === page"
+      (click)="changePage(p)"
+    >
+      {{ p }}
+    </button>
+    <button class="page-btn" [disabled]="page === totalPages" (click)="changePage(page + 1)">&raquo;</button>
+  </div>
+</div>
+
+<!-- Modal từ chối -->
+<div class="modal-overlay" *ngIf="rejectCourier">
+  <div class="modal">
+
+    <h3>Từ chối Courier</h3>
+
+    <textarea
+      [(ngModel)]="rejectionReason"
+      rows="4"
+      placeholder="Nhập lý do từ chối...">
+    </textarea>
+
+    <div class="modal-actions">
+      <button class="btn-confirm" (click)="confirmReject()">
+        Xác nhận
+      </button>
+
+      <button class="btn-cancel" (click)="closeRejectModal()">
+        Hủy
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal chi tiết -->
+<div class="modal-overlay" *ngIf="selectedCourier">
+  <div class="modal">
+
+    <h3>Chi tiết Courier</h3>
+
+    <p>Họ tên</p>
+    <input [(ngModel)]="selectedCourier.name" />
+
+    <p>Số điện thoại</p>
+    <input [(ngModel)]="selectedCourier.phone" />
+
+    <p>Email</p>
+    <input [(ngModel)]="selectedCourier.email" />
+
+    <p>Địa chỉ</p>
+    <input [(ngModel)]="selectedCourier.address" />
+
+    <p>Loại phương tiện</p>
+    <input [(ngModel)]="selectedCourier.vehicleType" />
+
+    <p>CCCD</p>
+    <input [(ngModel)]="selectedCourier.citizenIdNumber" />
+
+    <p>GPLX</p>
+    <input [(ngModel)]="selectedCourier.driverLicenseNumber" />
+
+    <div class="modal-actions">
+      <button class="btn-save" (click)="saveCourier()">Lưu</button>
+      <button class="btn-cancel" (click)="closeModal()">Đóng</button>
+    </div>
+
+  </div>
+</div>

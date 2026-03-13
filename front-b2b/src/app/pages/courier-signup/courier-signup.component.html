@@ -1,0 +1,240 @@
+<!-- Main Content -->
+<div class="min-h-screen bg-surface-base">
+  <!-- Header with Back Button and Title -->
+  <header class="py-6 lg:py-10 px-5 lg:px-20">
+    <div class="relative flex items-center justify-center">
+      <div class="text-center">
+        <h3 class="font-normal text-primary mb-0 leading-tight">SharkBee</h3>
+        <h2 class="font-extrabold text-text-primary leading-tight">
+          Đăng ký tài xế giao hàng
+        </h2>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-col lg:flex-row gap-8 lg:gap-16 px-5 lg:px-20 pb-16">
+    <!-- Left Section: Hero Image -->
+    <aside class="w-full lg:w-2/5 xl:w-1/3">
+      <div
+        class="relative rounded-lg overflow-hidden h-full lg:sticky lg:top-8"
+      >
+        <img
+          src="assets/images/partner-hero.png"
+          class="hidden lg:block w-full h-auto object-cover rounded-lg"
+          alt="Courier Hero"
+        />
+        <img
+          src="assets/images/partner-hero-mobile.png"
+          class="block lg:hidden w-full h-auto object-cover rounded-lg"
+          alt="Courier Hero Mobile"
+        />
+      </div>
+    </aside>
+
+    <!-- Right Section: Registration Form -->
+    <main class="flex-1">
+      <form class="animate-fadeIn space-y-6" (ngSubmit)="onSubmit($event)">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+          <div>
+            <label
+              for="name"
+              class="block text-sm font-semibold text-text-primary mb-2"
+            >
+              Họ và tên 
+            <span class="text-primary">*</span>
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="formData.name"
+              name="name"
+              id="name"
+              class="w-full"
+              placeholder="Nhập họ và tên"
+              (blur)="onBlur('name')"
+            />
+            <small
+              class="block text-xs mt-1 text-status-error"
+              *ngIf="hasError('name')"
+            >
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ 'courierSignup.form.nameError' | translate }}
+            </small>
+          </div>
+          <div>
+            <label
+              for="phone"
+              class="block text-sm font-semibold text-text-primary mb-2"
+            >
+              Số điện thoại <span class="text-primary">*</span>
+            </label>
+            <input
+              type="text"
+              id="phone"
+              [(ngModel)]="formData.phone"
+              name="phone"
+              class="w-full"
+              placeholder="Nhập số điện thoại"
+              (blur)="onBlur('phone')"
+            />
+            <small
+              class="block text-xs mt-1 text-status-error"
+              *ngIf="hasError('phone')"
+            >
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ 'courierSignup.form.phoneError' | translate }}
+            </small>
+
+          </div>
+          <div>
+            <label
+              for="email"
+              class="block text-sm font-semibold text-text-primary mb-2"
+            >
+              Email <span class="text-primary">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              [(ngModel)]="formData.email"
+              name="email"
+              class="w-full"
+              placeholder="Nhập email"
+              (blur)="onBlur('email')"
+            />
+            <small
+              class="block text-xs mt-1 text-status-error"
+              *ngIf="hasError('email')"
+            >
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ 'courierSignup.form.emailError' | translate }}
+            </small>
+
+          </div>
+          <div>
+            <label
+              for="vehicleType"
+              class="block text-sm font-semibold text-text-primary mb-2"
+            >
+              Loại phương tiện <span class="text-primary">*</span>
+            </label>
+            <select id="vehicleType" class="w-full" [(ngModel)]="formData.vehicleType" name="vehicleType" (blur)="onBlur('vehicleType')">
+              <option value="">Chọn loại phương tiện</option>
+              <option *ngFor="let type of vehicleTypes" [value]="type.value">
+                {{ type.label }}
+              </option>
+            </select>
+            <small
+              class="block text-xs mt-1 text-status-error"
+              *ngIf="hasError('vehicleType')"
+            >
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ 'courierSignup.form.vehicleTypeError' | translate }}
+            </small>
+
+          </div>
+          <div class="md:col-span-2">
+            <label
+              for="address"
+              class="block text-sm font-semibold text-text-primary mb-2"
+            >
+              Địa chỉ <span class="text-primary">*</span>
+            </label>
+            <input
+              type="text"
+              id="address"
+              [(ngModel)]="formData.address"
+              name="address"
+              class="w-full"
+              placeholder="Nhập địa chỉ"
+              (blur)="onBlur('address')"
+            />
+            <small
+              class="block text-xs mt-1 text-status-error"
+              *ngIf="hasError('address')"
+            >
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ 'courierSignup.form.addressError' | translate }}
+            </small>
+
+          </div>
+          <div class="md:col-span-2">
+            <label
+              for="cccd"
+              class="block text-sm font-semibold text-text-primary mb-2"
+            >
+              Số CCCD <span class="text-primary">*</span>
+            </label>
+            <input
+              type="text"
+              id="citizenIdNumber"
+              [(ngModel)]="formData.citizenIdNumber"
+              name="citizenIdNumber"
+              class="w-full"
+              placeholder="Nhập số CCCD"
+              (blur)="onBlur('citizenIdNumber')"
+            />
+            <small
+              class="block text-xs mt-1 text-status-error"
+              *ngIf="hasError('citizenIdNumber')"
+            >
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ 'courierSignup.form.citizenIdNumberError' | translate }}
+            </small>
+
+          </div>
+          <div class="md:col-span-2">
+            <label
+              for="driverLicenseNumber"
+              class="block text-sm font-semibold text-text-primary mb-2"
+            >
+              Số GPLX <span class="text-primary">*</span>
+            </label>
+            <input
+              type="text"
+              id="driverLicenseNumber"
+              [(ngModel)]="formData.driverLicenseNumber"
+              name="driverLicenseNumber"
+              class="w-full"
+              placeholder="Nhập số GPLX"
+              (blur)="onBlur('driverLicenseNumber')"
+            />
+            <small
+              class="block text-xs mt-1 text-status-error"
+              *ngIf="hasError('driverLicenseNumber')"
+            >
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ 'courierSignup.form.driverLicenseNumberError' | translate }}
+            </small>
+
+          </div>
+        </div>
+        <div class="pt-8 text-center">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-12 py-4 bg-primary text-content-on-primary border-none rounded text-sm font-normal cursor-pointer transition-all shadow-lg hover:bg-primary-hover hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+          >
+            Đăng ký
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>
+
+<!-- OTP Modal -->
+<app-otp-modal
+  [isOpen]="showOtpModal"
+  [phone]="formData.phone"
+  (close)="showOtpModal = false"
+  (verify)="onOtpVerify($event)"
+  (resend)="onOtpResend()"
+></app-otp-modal>
+
+<app-global-modal
+  [isOpen]="modalConfig.isOpen"
+  [type]="modalConfig.type"
+  [title]="modalConfig.title"
+  [message]="modalConfig.message"
+  (close)="closeModal()"
+  (confirm)="closeModal()"
+></app-global-modal>
