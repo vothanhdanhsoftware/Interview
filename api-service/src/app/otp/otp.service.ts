@@ -6,12 +6,20 @@ import { AUTH_MESSAGES } from '../common/constants/messages.constant';
 
 @Injectable()
 export class OtpService {
-  constructor(
-    private prisma: PrismaService,
-    private jwtService: JwtService,
-  ) {}
+  constructor(private prisma: PrismaService, private jwtService: JwtService) {}
 
   async requestOtp(dto: RequestOtpDto) {
+    // Check spam OTP
+    const recentOtp = await this.prisma.otpVerification.count({
+      where: {
+        phone: dto.phone,
+        createdAt: { gt: new Date(Date.now() - 10 * 60 * 1000) }, // max 5 OTP/ 10 minutes
+      },
+    });
+
+    if (recentOtp >= 5) {
+      throw new BadRequestException(AUTH_MESSAGES.OTP_REQUEST_TOO_FREQUENT);
+    }
     // Generate 6 digit code
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes

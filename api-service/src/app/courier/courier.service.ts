@@ -1,4 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { CreateCourierDto } from './dto/create-courier.dto';
 import { UpdateCourierDto } from './dto/update-courier.dto';
 import { OtpService } from '../otp/otp.service';
@@ -49,7 +53,7 @@ export class CourierService {
     }
 
     if (payload.phone !== dto.phone) {
-      throw new UnauthorizedException(AUTH_MESSAGES.PHONE_NUMBER_MISMATCH);
+      throw new BadRequestException(AUTH_MESSAGES.PHONE_NUMBER_MISMATCH);
     }
 
     const courier = await this.prisma.courier.create({
@@ -107,7 +111,7 @@ export class CourierService {
       where: { id: courierId },
     });
     if (!courier) {
-      throw new UnauthorizedException(COURIER_MESSAGES.NOT_FOUND);
+      throw new BadRequestException(COURIER_MESSAGES.NOT_FOUND);
     }
     return courier;
   }
@@ -115,29 +119,40 @@ export class CourierService {
   async update(courierId: number, updateCourierDto: UpdateCourierDto) {
     await this.findOne(courierId);
 
-    // check email or phone
-    if (updateCourierDto.email) {
-      const existingEmail = await this.prisma.courier.findFirst({ where: { email: updateCourierDto.email, id: { not: courierId } } });
-      if (existingEmail) {
-        throw new UnauthorizedException(COURIER_MESSAGES.EMAIL_EXISTS);
+    const existing = await this.prisma.courier.findFirst({
+      where: {
+        id: { not: courierId },
+        OR: [
+          updateCourierDto.email
+            ? { email: updateCourierDto.email }
+            : undefined,
+          updateCourierDto.phone
+            ? { phone: updateCourierDto.phone }
+            : undefined,
+          updateCourierDto.citizenIdNumber
+            ? { citizenIdNumber: updateCourierDto.citizenIdNumber }
+            : undefined,
+          updateCourierDto.driverLicenseNumber
+            ? { driverLicenseNumber: updateCourierDto.driverLicenseNumber }
+            : undefined,
+        ].filter(Boolean),
+      },
+    });
+
+    if (existing) {
+      if (existing.email === updateCourierDto.email) {
+        throw new BadRequestException(COURIER_MESSAGES.EMAIL_EXISTS);
       }
-    }
-    if (updateCourierDto.phone) {
-      const existingPhone = await this.prisma.courier.findFirst({ where: { phone: updateCourierDto.phone, id: { not: courierId } } });
-      if (existingPhone) {
-        throw new UnauthorizedException(COURIER_MESSAGES.PHONE_EXISTS);
+      if (existing.phone === updateCourierDto.phone) {
+        throw new BadRequestException(COURIER_MESSAGES.PHONE_EXISTS);
       }
-    }
-    if (updateCourierDto.citizenIdNumber) {
-      const existingCitizenId = await this.prisma.courier.findFirst({ where: { citizenIdNumber: updateCourierDto.citizenIdNumber, id: { not: courierId } } });
-      if (existingCitizenId) {
-        throw new UnauthorizedException(COURIER_MESSAGES.CITIZEN_ID_EXISTS);
+      if (existing.citizenIdNumber === updateCourierDto.citizenIdNumber) {
+        throw new BadRequestException(COURIER_MESSAGES.CITIZEN_ID_EXISTS);
       }
-    }
-    if (updateCourierDto.driverLicenseNumber) {
-      const existingDriverLicense = await this.prisma.courier.findFirst({ where: { driverLicenseNumber: updateCourierDto.driverLicenseNumber, id: { not: courierId } } });
-      if (existingDriverLicense) {
-        throw new UnauthorizedException(COURIER_MESSAGES.DRIVER_LICENSE_EXISTS);
+      if (
+        existing.driverLicenseNumber === updateCourierDto.driverLicenseNumber
+      ) {
+        throw new BadRequestException(COURIER_MESSAGES.DRIVER_LICENSE_EXISTS);
       }
     }
 
@@ -148,7 +163,7 @@ export class CourierService {
   }
 
   async remove(courierId: number) {
-    await this.findOne(courierId); 
+    await this.findOne(courierId);
     return this.prisma.courier.delete({ where: { id: courierId } });
   }
 
@@ -156,7 +171,7 @@ export class CourierService {
     const courier = await this.findOne(courierId);
 
     if (courier.approvalStatus !== COURIER_STATUS.PENDING) {
-      throw new UnauthorizedException(COURIER_MESSAGES.NOT_IN_PENDING_STATUS);
+      throw new BadRequestException(COURIER_MESSAGES.NOT_IN_PENDING_STATUS);
     }
 
     const updated = await this.prisma.courier.update({
@@ -176,13 +191,11 @@ export class CourierService {
     const courier = await this.findOne(courierId);
 
     if (courier.approvalStatus !== COURIER_STATUS.PENDING) {
-      throw new UnauthorizedException(COURIER_MESSAGES.NOT_IN_PENDING_STATUS);
+      throw new BadRequestException(COURIER_MESSAGES.NOT_IN_PENDING_STATUS);
     }
 
     if (!reason) {
-      throw new UnauthorizedException(
-        COURIER_MESSAGES.REJECTION_REASON_REQUIRED
-      );
+      throw new BadRequestException(COURIER_MESSAGES.REJECTION_REASON_REQUIRED);
     }
 
     const updated = await this.prisma.courier.update({
