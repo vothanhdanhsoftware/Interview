@@ -23,5 +23,6 @@ import { OtpModule } from '../otp/otp.module';
   ],
   controllers: [MerchantController],
   providers: [MerchantService, PrismaService],
+  exports: [MerchantService],
 })
 export class MerchantModule {}

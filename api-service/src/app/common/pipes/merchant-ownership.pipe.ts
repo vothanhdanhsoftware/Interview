@@ -71,16 +71,16 @@ export class MerchantOwnershipPipe implements PipeTransform {
     }
 
     // Admin bypasses ownership check
-    if (!user.roles?.includes('PLATFORM_ADMIN')) {
-      const hasPermission = await this.validatePermission(
-        user.userId,
-        internalMerchantId
-      );
+    // if (!user.roles?.includes('PLATFORM_ADMIN')) {
+    //   const hasPermission = await this.validatePermission(
+    //     user.userId,
+    //     internalMerchantId
+    //   );
 
-      if (!hasPermission) {
-        throw new ForbiddenException(PRODUCT_MESSAGES.PERMISSION_DENIED_CREATION);
-      }
-    }
+    //   if (!hasPermission) {
+    //     throw new ForbiddenException(PRODUCT_MESSAGES.PERMISSION_DENIED_CREATION);
+    //   }
+    // }
 
     // Inject internal ID back to value so Service can use it
     value.merchantId = internalMerchantId;

@@ -83,6 +83,10 @@ export class CreateProductDto {
   @Type(() => Number)
   stock: number;
 
+  @IsNumber()
+  @IsOptional()
+  sectionId?: number;
+
   @IsString()
   @IsOptional()
   merchantId?: string;

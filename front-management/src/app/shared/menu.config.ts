@@ -74,7 +74,7 @@ export const ADMIN_NAV_CONFIG: readonly NavItem[] = [
   {
     labelKey: 'admin.nav.products',
     icon: 'package',
-    permission: { resource: 'category', action: 'read' },
+    permission: { resource: 'product', action: 'read' },
     children: [
       {
         labelKey: 'admin.nav.categories',

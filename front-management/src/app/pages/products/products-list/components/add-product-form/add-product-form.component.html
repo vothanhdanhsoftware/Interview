@@ -1,0 +1,291 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col h-full">
+  <!-- Scrollable Form Content -->
+  <div class="flex-1 overflow-y-auto px-6 py-4">
+    <div class="space-y-8">
+      <!-- Basic Data Section -->
+      <section>
+        <h3 class="text-sm font-semibold text-content-primary mb-4 uppercase">
+          Thông tin cơ bản
+        </h3>
+
+        <div class="grid grid-cols-1 gap-4">
+          <!-- Name (VI) -->
+          <div>
+            <label
+              class="block text-sm font-medium text-content-secondary mb-1"
+            >
+              Tên sản phẩm (TIếng Việt) <span class="text-status-error">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="nameVi"
+              class="w-full px-4 py-2 bg-surface text-content-primary border border-border rounded-lg outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-sm"
+              [class.border-status-error]="hasError('nameVi')"
+            />
+            @if (hasError('nameVi')) {
+            <span class="text-xs text-status-error mt-1 block">{{
+              getErrorKey('nameVi') | translate
+            }}</span>
+            }
+          </div>
+
+          <!-- SKU -->
+          <div>
+            <label
+              class="block text-sm font-medium text-content-secondary mb-1"
+            >
+              SKU <span class="text-status-error">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="sku"
+              class="w-full px-4 py-2 bg-surface text-content-primary border border-border rounded-lg outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-sm"
+              [class.border-status-error]="hasError('sku')"
+            />
+            @if (hasError('sku')) {
+            <span class="text-xs text-status-error mt-1 block">{{
+              getErrorKey('sku') | translate
+            }}</span>
+            }
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Price -->
+            <div>
+              <label
+                class="block text-sm font-medium text-content-secondary mb-1"
+              >
+                Giá (₫) <span class="text-status-error">*</span>
+              </label>
+              <input
+                type="number"
+                min="0"
+                formControlName="price"
+                class="w-full px-4 py-2 bg-surface text-content-primary border border-border rounded-lg outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-sm"
+                [class.border-status-error]="hasError('price')"
+              />
+              @if (hasError('price')) {
+              <span class="text-xs text-status-error mt-1 block">{{
+                getErrorKey('price') | translate
+              }}</span>
+              }
+            </div>
+
+            <!-- Stock -->
+            <div>
+              <label
+                class="block text-sm font-medium text-content-secondary mb-1"
+              >
+                Số lượng <span class="text-status-error">*</span>
+              </label>
+              <input
+                type="number"
+                min="0"
+                formControlName="stock"
+                class="w-full px-4 py-2 bg-surface text-content-primary border border-border rounded-lg outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-sm"
+                [class.border-status-error]="hasError('stock')"
+              />
+              @if (hasError('stock')) {
+              <span class="text-xs text-status-error mt-1 block">{{
+                getErrorKey('stock') | translate
+              }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="w-full h-px bg-border my-6"></div>
+
+      <!-- Detail & Localization Section -->
+      <section>
+        <h3 class="text-sm font-semibold text-content-primary mb-4 uppercase">
+          Mô tả & Ngôn ngữ
+        </h3>
+
+        <div class="grid grid-cols-1 gap-4">
+          <!-- Description (VI) -->
+          <div>
+            <label
+              class="block text-sm font-medium text-content-secondary mb-1"
+            >
+              Mô tả chi tiết (Tiếng Việt)
+            </label>
+            <textarea
+              formControlName="descriptionVi"
+              rows="3"
+              class="w-full px-4 py-2 bg-surface text-content-primary border border-border rounded-lg outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-sm resize-none"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="w-full h-px bg-border my-6"></div>
+
+      <!-- Settings & Media Section -->
+      <section>
+        <h3 class="text-sm font-semibold text-content-primary mb-4 uppercase">
+          Cài đặt & Hình ảnh
+        </h3>
+
+        <div class="grid grid-cols-1 gap-4">
+          <!-- Status -->
+          <div>
+            <label
+              class="block text-sm font-medium text-content-secondary mb-1"
+            >
+              Trạng thái hoạt động
+            </label>
+            <app-custom-select
+              [options]="statusOptions()"
+              formControlName="isActive"
+              placeholder="Chọn trạng thái"
+            />
+          </div>
+
+          <!-- Section ID -->
+          <div>
+            <label
+              class="block text-sm font-medium text-content-secondary mb-1"
+            >
+              Thuộc danh mục
+            </label>
+            <app-custom-select
+              [options]="sectionOptions"
+              formControlName="sectionId"
+              placeholder="Chọn danh mục"
+            />
+          </div>
+
+          <!-- Product Image Overlay -->
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-content-secondary mb-2"
+              >Hình ảnh sản phẩm</label
+            >
+            <div class="flex items-start gap-4">
+              <!-- Thumbnail Preview -->
+              <div
+                class="relative w-24 h-24 rounded-lg border-2 border-dashed border-border flex items-center justify-center bg-surface overflow-hidden group"
+              >
+                @if (previewImage()) {
+                <img
+                  [src]="previewImage()"
+                  alt="Product image"
+                  class="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  (click)="clearImage()"
+                  class="absolute inset-0 bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    class="stroke-current stroke-2"
+                  >
+                    <path
+                      d="M6 18L18 6M6 6L18 18"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                } @else {
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  class="stroke-content-tertiary stroke-2"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                }
+              </div>
+
+              <!-- Upload Button Area -->
+              <div class="flex flex-col gap-2">
+                <label
+                  class="flex items-center gap-2 px-4 py-2 border border-border rounded-lg text-sm text-content-primary hover:bg-surface-muted cursor-pointer transition-colors w-fit"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    class="stroke-current stroke-2"
+                  >
+                    <path
+                      d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Tải ảnh lên
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="hidden"
+                    (change)="onImageSelect($event)"
+                  />
+                </label>
+                <div class="text-xs text-content-tertiary">
+                  Định dạng hỗ trợ: JPG, PNG.<br />Kích thước tối đa: 5MB.<br />Đề
+                  xuất: 600x600px.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Sticky Footer -->
+  <div
+    class="sticky bottom-0 bg-surface border-t border-border px-6 py-4 flex items-center justify-end gap-3 z-10 shrink-0 mt-auto"
+  >
+    <button
+      type="button"
+      (click)="onCancel()"
+      [disabled]="isLoading()"
+      class="px-4 py-2 text-sm font-medium text-content-primary bg-surface border border-border rounded-lg hover:bg-surface-muted transition-colors disabled:opacity-50 min-w-[5.5rem]"
+    >
+      {{ 'common.button.cancel' | translate }}
+    </button>
+    <button
+      type="submit"
+      [disabled]="isLoading()"
+      class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-dark transition-colors disabled:opacity-50 flex items-center gap-2 min-w-[5.5rem] justify-center"
+    >
+      @if (isLoading()) {
+      <svg
+        class="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+        ></path>
+      </svg>
+      {{ 'common.button.submit' | translate }}
+      } @else {
+      {{ 'common.button.submit' | translate }}
+      }
+    </button>
+  </div>
+</form>

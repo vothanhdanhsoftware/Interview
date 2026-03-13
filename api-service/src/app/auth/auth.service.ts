@@ -145,6 +145,8 @@ export class AuthService {
       excludeExtraneousValues: false,
     });
 
+    const merchant = await this.prisma.merchant.findFirst({ where: { ownerId: user.id } });
+
     return {
       ...tokens,
       user: {
@@ -153,6 +155,7 @@ export class AuthService {
         username: userEntity.username,
         avatarUrl: userEntity.avatarUrl,
         roles,
+        merchantExternalId: merchant?.externalId,
       },
       permissions,
     };

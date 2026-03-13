@@ -25,10 +25,14 @@ import { MerchantOwnershipPipe } from '../common/pipes/merchant-ownership.pipe';
 import { PaginationDto } from '../common/dto/pagination.dto';
 import { RESOURCE_TARGETS } from '../common/constants/resource.constant';
 import { PermissionsGuard } from '../common/guards/permissions.guard';
+import { MerchantService } from '../merchant/merchant.service';
 
 @Controller('products')
 export class ProductController {
-  constructor(private readonly productService: ProductService) {}
+  constructor(
+    private readonly productService: ProductService,
+    private readonly merchantService: MerchantService
+  ) { }
 
   @Post()
   @UseGuards(JwtAuthGuard, PermissionsGuard, ResourceStatusGuard)
@@ -40,6 +44,8 @@ export class ProductController {
     @Body(MerchantOwnershipPipe) createProductDto: CreateProductDto,
     @UploadedFiles() files: Array<Express.Multer.File>
   ) {
+
+    await this.merchantService.findByExternalId(merchantId);
     return this.productService.create(createProductDto, files);
   }
 

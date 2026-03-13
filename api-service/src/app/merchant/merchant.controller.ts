@@ -35,7 +35,7 @@ export class MerchantController {
 
   @Get()
   @UseGuards(JwtAuthGuard, PermissionsGuard)
-  @Permissions('system:manage_users')
+  // @Permissions('system:manage_users')
   findAll(@Query() query: MerchantQueryDto) {
     return this.merchantService.findAll(query);
   }

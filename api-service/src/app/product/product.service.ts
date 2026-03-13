@@ -25,7 +25,7 @@ export class ProductService {
     createProductDto: CreateProductDto,
     files?: Array<Express.Multer.File>
   ) {
-    const { name, description, metadata, merchantId, ...rest } =
+    const { name, description, metadata, merchantId, sectionId, ...rest } =
       createProductDto;
 
     const imageUrls: string[] = [];
@@ -63,6 +63,7 @@ export class ProductService {
       data: {
         ...rest,
         merchantId: merchantId as unknown as number,
+        sectionId: sectionId as unknown as number,
         name: nameJson,
         description: descJson,
         metadata: metaJson,
@@ -103,7 +104,7 @@ export class ProductService {
       }),
       this.prisma.product.count({
         where: { merchantId: merchant.id },
-      }),
+      }), 
     ]);
 
     return {

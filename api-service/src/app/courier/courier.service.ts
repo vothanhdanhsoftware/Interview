@@ -117,25 +117,39 @@ export class CourierService {
 
     // check email or phone
     if (updateCourierDto.email) {
-      const existingEmail = await this.prisma.courier.findFirst({ where: { email: updateCourierDto.email, id: { not: courierId } } });
+      const existingEmail = await this.prisma.courier.findFirst({
+        where: { email: updateCourierDto.email, id: { not: courierId } },
+      });
       if (existingEmail) {
         throw new UnauthorizedException(COURIER_MESSAGES.EMAIL_EXISTS);
       }
     }
     if (updateCourierDto.phone) {
-      const existingPhone = await this.prisma.courier.findFirst({ where: { phone: updateCourierDto.phone, id: { not: courierId } } });
+      const existingPhone = await this.prisma.courier.findFirst({
+        where: { phone: updateCourierDto.phone, id: { not: courierId } },
+      });
       if (existingPhone) {
         throw new UnauthorizedException(COURIER_MESSAGES.PHONE_EXISTS);
       }
     }
     if (updateCourierDto.citizenIdNumber) {
-      const existingCitizenId = await this.prisma.courier.findFirst({ where: { citizenIdNumber: updateCourierDto.citizenIdNumber, id: { not: courierId } } });
+      const existingCitizenId = await this.prisma.courier.findFirst({
+        where: {
+          citizenIdNumber: updateCourierDto.citizenIdNumber,
+          id: { not: courierId },
+        },
+      });
       if (existingCitizenId) {
         throw new UnauthorizedException(COURIER_MESSAGES.CITIZEN_ID_EXISTS);
       }
     }
     if (updateCourierDto.driverLicenseNumber) {
-      const existingDriverLicense = await this.prisma.courier.findFirst({ where: { driverLicenseNumber: updateCourierDto.driverLicenseNumber, id: { not: courierId } } });
+      const existingDriverLicense = await this.prisma.courier.findFirst({
+        where: {
+          driverLicenseNumber: updateCourierDto.driverLicenseNumber,
+          id: { not: courierId },
+        },
+      });
       if (existingDriverLicense) {
         throw new UnauthorizedException(COURIER_MESSAGES.DRIVER_LICENSE_EXISTS);
       }
@@ -148,7 +162,7 @@ export class CourierService {
   }
 
   async remove(courierId: number) {
-    await this.findOne(courierId); 
+    await this.findOne(courierId);
     return this.prisma.courier.delete({ where: { id: courierId } });
   }
 

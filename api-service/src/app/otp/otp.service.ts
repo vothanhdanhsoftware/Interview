@@ -6,10 +6,7 @@ import { AUTH_MESSAGES } from '../common/constants/messages.constant';
 
 @Injectable()
 export class OtpService {
-  constructor(
-    private prisma: PrismaService,
-    private jwtService: JwtService,
-  ) {}
+  constructor(private prisma: PrismaService, private jwtService: JwtService) {}
 
   async requestOtp(dto: RequestOtpDto) {
     // Generate 6 digit code

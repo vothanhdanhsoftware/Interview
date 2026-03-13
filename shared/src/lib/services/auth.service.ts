@@ -60,7 +60,8 @@ export class AuthService {
     return this.http
       .post<AuthResponse>('/api/auth/login', payload, { withCredentials: true })
       .pipe(
-        tap((res) => this.persist(res.access_token, res.user, res.permissions))
+        tap((res) =>
+          this.persist(res.access_token, res.user, res.permissions))
       );
   }
 
@@ -212,4 +213,5 @@ export class AuthService {
     this.currentUser.set(user);
     this.permissions.set(permissions ?? []);
   }
+
 }

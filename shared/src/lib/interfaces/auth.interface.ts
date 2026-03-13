@@ -16,6 +16,7 @@ export interface UserProfile {
   username?: string | null;
   avatarUrl?: string | null;
   roles: string[];
+  merchantExternalId?: string | null;
 }
 
 export interface AuthResponse {
