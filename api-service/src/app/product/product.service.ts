@@ -23,9 +23,10 @@ export class ProductService {
 
   async create(
     createProductDto: CreateProductDto,
+    merchantExternalId: string,
     files?: Array<Express.Multer.File>
   ) {
-    const { name, description, metadata, merchantId, sectionId, ...rest } =
+    const { name, description, metadata, sectionId, ...rest } =
       createProductDto;
 
     const imageUrls: string[] = [];
@@ -59,10 +60,19 @@ export class ProductService {
 
     const metaJson = metaObj as unknown as Prisma.InputJsonValue;
 
+    const merchant = await this.prisma.merchant.findUnique({
+      where: { externalId: merchantExternalId },
+      select: { id: true }
+    });
+
+    if (!merchant) {
+      throw new NotFoundException('Merchant not found');
+    }
+
     return this.prisma.product.create({
       data: {
         ...rest,
-        merchantId: merchantId as unknown as number,
+        merchantId: merchant.id,
         sectionId: sectionId as unknown as number,
         name: nameJson,
         description: descJson,

@@ -1,7 +1,6 @@
 export const COMMON_MESSAGES = {
   HELLO_API: 'Hello API',
   USER_NOT_FOUND_IN_CONTEXT: 'User not found in request context',
-  MERCHANT_ID_REQUIRED: 'Merchant ID is required',
   INVALID_MERCHANT_ID: 'Invalid Merchant ID',
   INVALID_MERCHANT_ID_FORMAT: 'Invalid Merchant ID format',
 };

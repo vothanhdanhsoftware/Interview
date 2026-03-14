@@ -11,6 +11,7 @@ import {
   UseInterceptors,
   UploadedFiles,
   Query,
+  Req,
 } from '@nestjs/common';
 import { ProductService } from './product.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -40,13 +41,12 @@ export class ProductController {
   @Permissions('product:create')
   @UseInterceptors(FilesInterceptor('images', 10))
   async create(
-    @Query('merchantId') merchantId: string,
+    @Req() req,
     @Body(MerchantOwnershipPipe) createProductDto: CreateProductDto,
     @UploadedFiles() files: Array<Express.Multer.File>
   ) {
-
-    await this.merchantService.findByExternalId(merchantId);
-    return this.productService.create(createProductDto, files);
+    const merchantId = req.user.merchantExternalId;
+    return this.productService.create(createProductDto, merchantId, files);
   }
 
   @Get()
